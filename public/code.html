@@ -1,7 +1,7 @@
                              <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Last Commit — A Cinematic Farewell Experience</title>
+  <title>DEVANSH SIR — A Cinematic Farewell Experience</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -114,6 +114,102 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
     }
 
+    /* Editorial margin artwork: purposeful, quiet, and confined to unused space */
+    .chapter-ornaments {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .existing-balloons {
+      position: absolute;
+      width: clamp(112px, 12vw, 176px);
+      height: auto;
+      opacity: 0.96;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 12px rgba(23, 77, 60, 0.12));
+    }
+    .margin-symbol,
+    .margin-label,
+    .margin-note,
+    .margin-code {
+      position: absolute;
+      color: #AD6346;
+      font-family: "JetBrains Mono", monospace;
+      line-height: 1;
+      opacity: 0.62;
+    }
+    .margin-symbol {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      animation: memory-drift 8s ease-in-out infinite;
+    }
+    .margin-label {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-top: 1px solid rgba(173, 99, 70, 0.32);
+      padding-top: 7px;
+      writing-mode: vertical-rl;
+    }
+    .margin-note {
+      color: #285D49;
+      font-family: "Lucida Handwriting", "Lucida Calligraphy", cursive;
+      font-size: 12px;
+      line-height: 1.55;
+      opacity: 0.72;
+      transform: rotate(-4deg);
+    }
+    .margin-code {
+      color: #285D49;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      opacity: 0.48;
+    }
+    .thin-branch {
+      position: absolute;
+      width: 92px;
+      height: 148px;
+      color: #285D49;
+      opacity: 0.28;
+    }
+    .chapter-dots {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      opacity: 0.22;
+      background-image: radial-gradient(#AD6346 1px, transparent 1px);
+      background-size: 10px 10px;
+      mask-image: linear-gradient(135deg, #000, transparent 78%);
+    }
+    .memory-line {
+      position: absolute;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #AD6346 18%, #AD6346 82%, transparent);
+      opacity: 0.42;
+    }
+    .memory-line::before,
+    .memory-line::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      width: 7px;
+      height: 7px;
+      border: 1px solid #AD6346;
+      border-radius: 50%;
+      background: #F9F4EA;
+    }
+    .memory-line::before { left: 18%; }
+    .memory-line::after { right: 18%; }
+    @keyframes memory-drift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @media (max-width: 1023px) {
+      .chapter-ornaments .desktop-only { display: none; }
+    }
+
     /* Blinking UNIX cursor */
     @keyframes blink-cursor {
       0%, 49% { opacity: 1; }
@@ -180,7 +276,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     #documentary-main section[data-chapter] {
       position: relative;
-      background-image: url("/images/golden-balloons.svg");
+      background-image: none;
       background-repeat: no-repeat;
       background-size: clamp(128px, 15vw, 190px) auto;
     }
@@ -214,6 +310,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     #chapter-05 { background-position: left 3% top 32px; }
     #chapter-06 { background-position: right 3% bottom 28px; }
     @media (max-width: 640px) {
+      .existing-balloons {
+        width: 82px;
+        opacity: 0.72;
+      }
       #documentary-main section[data-chapter] {
         background-size: 96px auto;
       }
@@ -563,7 +663,281 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     #compilation-success p {
       margin: 4px 0;
     }
+    #farewell-celebration {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(249, 244, 234, 0.20), rgba(249, 244, 234, 0.12)),
+        url("/images/balloon-popping-background.png") center / cover no-repeat,
+        #174D3C;
+      color: #174D3C;
+      isolation: isolate;
+    }
+    #farewell-celebration::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(173, 99, 70, 0.32);
+      pointer-events: none;
+    }
+    .celebration-header {
+      position: absolute;
+      z-index: 8;
+      top: clamp(18px, 4vh, 44px);
+      left: 50%;
+      width: min(680px, calc(100% - 40px));
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+    }
+    .celebration-header h2 {
+      margin: 0 0 8px;
+      color: #174D3C;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(18px, 3vw, 28px);
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+    }
+    .celebration-header p {
+      margin: 0;
+      color: #AD6346;
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(10px, 1.4vw, 13px);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .memory-counter {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 8px 12px;
+      border: 1px solid rgba(40, 93, 73, 0.28);
+      background: rgba(255, 253, 248, 0.78);
+      color: #285D49;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+    .balloon-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+    }
+    .celebration-balloon {
+      position: absolute;
+      width: var(--balloon-size);
+      height: calc(var(--balloon-size) * 1.25);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      transform-origin: 50% 100%;
+      animation: balloon-float var(--float-duration) ease-in-out infinite alternate;
+      animation-delay: var(--float-delay);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .celebration-balloon:focus-visible {
+      outline: 2px solid #AD6346;
+      outline-offset: 8px;
+      border-radius: 50%;
+    }
+    .balloon-shape {
+      position: absolute;
+      inset: -16px -18px calc(var(--balloon-size) * 0.13);
+      border: 0;
+      border-radius: 0;
+      background: url("/images/gold-balloons-reference.png") center / contain no-repeat;
+      box-shadow: none;
+      filter: drop-shadow(0 12px 16px rgba(23, 77, 60, 0.14));
+    }
+    .balloon-shape::before {
+      content: none;
+    }
+    .balloon-shape::after {
+      content: none;
+    }
+    .balloon-string {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 1px;
+      height: calc(var(--balloon-size) * 0.34);
+      background: linear-gradient(#A9BBA8, rgba(40, 93, 73, 0.12));
+      transform: translateX(-50%);
+    }
+    .celebration-balloon.is-popping {
+      pointer-events: none;
+      animation: balloon-pop 380ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .memory-reveal {
+      position: absolute;
+      z-index: 9;
+      width: min(280px, calc(100vw - 48px));
+      padding: 14px 16px;
+      border: 1px solid rgba(173, 99, 70, 0.38);
+      background: rgba(255, 253, 248, 0.96);
+      box-shadow: 0 18px 45px rgba(23, 77, 60, 0.14);
+      color: #174D3C;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(16px, 2vw, 21px);
+      font-style: italic;
+      line-height: 1.45;
+      text-align: center;
+      transform: translate(-50%, -50%);
+      animation: memory-reveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .memory-reveal.has-photo {
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      width: min(390px, calc(100vw - 48px));
+      text-align: left;
+    }
+    .memory-reveal img {
+      width: 82px;
+      height: 96px;
+      object-fit: cover;
+      object-position: center 22%;
+      border: 1px solid rgba(173, 99, 70, 0.38);
+      box-shadow: 0 8px 20px rgba(23, 77, 60, 0.12);
+    }
+    .memory-reveal::before {
+      content: "MEMORY " attr(data-memory);
+      display: block;
+      margin-bottom: 7px;
+      color: #AD6346;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      font-style: normal;
+      letter-spacing: 0.16em;
+    }
+    .pop-particle {
+      position: absolute;
+      z-index: 10;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--particle-color);
+      pointer-events: none;
+      animation: particle-burst 650ms ease-out forwards;
+    }
+    .celebration-final {
+      position: absolute;
+      z-index: 12;
+      left: 50%;
+      top: 50%;
+      width: min(760px, calc(100% - 40px));
+      padding: clamp(24px, 5vw, 52px);
+      border: 1px solid rgba(217, 155, 131, 0.78);
+      background: rgba(255, 237, 224, 0.88);
+      box-shadow: 0 24px 70px rgba(23, 40, 54, 0.2), inset 0 0 0 5px rgba(255, 253, 248, 0.26);
+      backdrop-filter: blur(8px);
+      transform: translate(-50%, -50%);
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .celebration-final.is-visible {
+      opacity: 1;
+      visibility: visible;
+      animation: final-reveal 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .celebration-final .final-kicker {
+      margin: 0 0 14px;
+      color: #AD6346;
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(10px, 1.5vw, 13px);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .celebration-final h2 {
+      margin: 0;
+      color: #174D3C;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px, 7vw, 82px);
+      line-height: 0.98;
+    }
+    .celebration-final .final-subtitle {
+      margin: 18px auto 26px;
+      max-width: 520px;
+      color: #285D49;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(16px, 2.2vw, 23px);
+      font-style: italic;
+      line-height: 1.5;
+    }
+    #continue-farewell {
+      padding: 14px 22px;
+      border: 1px solid #285D49;
+      border-radius: 2px;
+      background: #285D49;
+      color: #FFFDF8;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 0 rgba(233, 196, 93, 0);
+      animation: farewell-glow 2.4s ease-in-out infinite;
+    }
+    .confetti-particle {
+      position: absolute;
+      z-index: 11;
+      width: 8px;
+      height: 14px;
+      top: -20px;
+      background: var(--confetti-color);
+      opacity: 0.9;
+      pointer-events: none;
+      animation: confetti-fall var(--confetti-duration) linear forwards;
+      animation-delay: var(--confetti-delay);
+    }
+    @keyframes balloon-float {
+      0% { transform: translate3d(-8px, 12px, 0) rotate(-2deg); }
+      100% { transform: translate3d(10px, -22px, 0) rotate(3deg); }
+    }
+    @keyframes balloon-pop {
+      0% { transform: scale(1); opacity: 1; }
+      55% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(0.05); opacity: 0; }
+    }
+    @keyframes memory-reveal {
+      0% { opacity: 0; transform: translate(-50%, -38%) scale(0.82); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes particle-burst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--particle-x), var(--particle-y)) rotate(280deg) scale(0); opacity: 0; }
+    }
+    @keyframes final-reveal {
+      0% { opacity: 0; transform: translate(-50%, -42%) scale(0.92); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes confetti-fall {
+      0% { transform: translate3d(0, -20px, 0) rotate(0deg); }
+      100% { transform: translate3d(var(--confetti-drift), 110vh, 0) rotate(720deg); }
+    }
+    @keyframes farewell-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(233, 196, 93, 0); }
+      50% { box-shadow: 0 0 28px 5px rgba(233, 196, 93, 0.42); }
+    }
     @media (max-width: 640px) {
+      #farewell-celebration::before { inset: 8px; }
+      .celebration-header { top: 22px; }
+      .celebration-header h2 { font-size: 17px; }
+      .memory-counter { margin-top: 10px; }
+      .celebration-balloon {
+        --balloon-size: 56px !important;
+      }
+      .memory-reveal {
+        width: min(250px, calc(100vw - 32px));
+        font-size: 15px;
+      }
+      .celebration-final h2 { font-size: 42px; }
       .compilation-lines {
         min-height: 238px;
       }
@@ -586,6 +960,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .compilation-line,
       #compilation-success,
       .success-checkmark,
+      .celebration-balloon,
+      .memory-reveal,
+      .celebration-final,
+      #continue-farewell,
       figure.editorial-card::after {
         transition-duration: 1ms;
         animation: none;
@@ -595,7 +973,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-deep-charcoal text-on-deep-charcoal font-body antialiased selection:bg-burnt-orange selection:text-on-burnt-orange overflow-x-hidden">
 
-  <div id="compilation-loader" role="dialog" aria-modal="true" aria-labelledby="challenge-title" aria-label="The Last Commit debugging challenge">
+  <div id="compilation-loader" role="dialog" aria-modal="true" aria-labelledby="challenge-title" aria-label="DEVANSH SIR debugging challenge">
     <section class="challenge-screen" id="challenge-screen" aria-labelledby="challenge-title">
       <p class="challenge-kicker">C PROGRAMMING · FINAL PRACTICAL</p>
       <h1 class="challenge-title" id="challenge-title">ONE LAST DEBUGGING CHALLENGE, SIR!</h1>
@@ -656,7 +1034,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="success-checkmark" aria-hidden="true">✓</span>
         <strong>COMPILATION SUCCESSFUL!</strong>
         <p>Your C logic checks passed successfully.</p>
-        <p>Launching THE LAST COMMIT...</p>
+        <p>UNLOCKING A SPECIAL SURPRISE...</p>
+      </div>
+    </section>
+
+    <section id="farewell-celebration" aria-label="Farewell balloon celebration" hidden>
+      <div class="celebration-header" id="celebration-header">
+        <h2>SOME MEMORIES ARE TOO PRECIOUS TO LET GO...</h2>
+        <p>Pop 3 balloons to unlock three little messages for Sir.</p>
+        <span class="memory-counter" id="memory-counter" aria-live="polite">MEMORIES UNLOCKED: 0 / 3</span>
+      </div>
+      <div class="balloon-stage" id="balloon-stage" aria-label="Floating balloons"></div>
+      <div class="celebration-final" id="celebration-final" aria-live="polite">
+        <p class="final-kicker">THREE BALLOONS. THREE MEMORIES. COUNTLESS REASONS TO THANK YOU.</p>
+        <h2>THANK YOU, SIR!</h2>
+        <p class="final-subtitle">Some teachers teach subjects.<br>Some leave a mark on our lives.</p>
+        <button id="continue-farewell" type="button">CONTINUE TO FAREWELL</button>
       </div>
     </section>
   </div>
@@ -672,7 +1065,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
     <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl h-14 flex items-center justify-between gap-gutter-md">
       <a href="#chapter-01" class="font-label text-label-sm uppercase text-on-deep-charcoal hover:text-muted-olive transition-colors whitespace-nowrap">
-        <span data-design-text-token="label-sm">THE LAST COMMIT</span>
+        <span data-design-text-token="label-sm">DEVANSH SIR</span>
       </a>
 
       <nav aria-label="Documentary Chapters" class="flex items-center gap-gutter-sm md:gap-gutter-md overflow-x-auto no-scrollbar">
@@ -696,6 +1089,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- CHAPTER 01 — IMMERSIVE HERO (THE MAN BEHIND THE CODE)                 -->
     <!-- ===================================================================== -->
     <section id="chapter-01" data-chapter="01" class="min-h-[1024px] bg-college-cream text-on-deep-charcoal relative flex flex-col justify-between overflow-hidden border-b border-outline-subtle" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="chapter-ornaments" aria-hidden="true">
+        <img class="existing-balloons" src="/images/gold-balloons-reference.png" alt="" style="right: 3%; bottom: 18%;">
+        <span class="margin-symbol desktop-only" style="left: 2.5%; top: 18%;">&#123; &#125;</span>
+        <span class="margin-symbol desktop-only" style="right: 3.5%; top: 26%; animation-delay: -2s;">&lt;/&gt;</span>
+        <span class="margin-code desktop-only" style="left: 2.2%; bottom: 18%;">0101&nbsp; / &nbsp;LESSON_LOADED</span>
+        <span class="margin-label desktop-only" style="right: 1.2%; bottom: 19%;">CLASS OF 2026</span>
+        <span class="margin-note desktop-only" style="left: 3.2%; bottom: 38%; max-width: 120px;">you made difficult<br>things feel possible</span>
+      </div>
 
       <!-- 3D Perspective Horizontal Gallery Ribbon -->
       <div class="w-full pt-section-sm pb-gutter-lg mt-gutter-md overflow-hidden" style="perspective: 1100px;">
@@ -829,6 +1230,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- CHAPTER 02 — THE C PROGRAMMING UNIVERSE                               -->
     <!-- ===================================================================== -->
     <section id="chapter-02" data-chapter="02" class="bg-college-sage text-on-deep-charcoal px-gutter-lg md:px-gutter-xl py-section-lg border-b border-outline-subtle">
+      <div class="chapter-ornaments" aria-hidden="true">
+        <img class="existing-balloons" src="/images/gold-balloons-reference.png" alt="" style="right: 3%; bottom: 20px;">
+        <span class="margin-symbol desktop-only" style="right: 2%; top: 12%; animation-delay: -4s;">NULL</span>
+        <span class="margin-code desktop-only" style="left: 1.5%; top: 22%;">printf("gratitude");</span>
+        <span class="margin-label desktop-only" style="left: 1.2%; bottom: 16%;">FINAL PRACTICAL</span>
+        <span class="memory-line desktop-only" style="left: 2.5%; right: 2.5%; bottom: 7%;"></span>
+      </div>
       <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
         <!-- Editorial Context Column -->
@@ -935,6 +1343,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- CHAPTER 03 — A TEACHER'S LEGACY                                      -->
     <!-- ===================================================================== -->
     <section id="chapter-03" data-chapter="03" class="bg-surface-elevated text-on-surface-elevated px-gutter-lg md:px-gutter-xl py-section-lg border-b border-outline-subtle">
+      <div class="chapter-ornaments" aria-hidden="true">
+        <img class="existing-balloons" src="/images/gold-balloons-reference.png" alt="" style="left: 3%; bottom: 24px;">
+        <span class="chapter-dots desktop-only" style="right: -20px; top: 8%;"></span>
+        <span class="margin-symbol desktop-only" style="right: 2.5%; top: 28%;">;</span>
+        <span class="margin-note desktop-only" style="left: 1.8%; bottom: 13%; transform: rotate(3deg);">the lesson leaves<br>the classroom with us</span>
+        <svg class="thin-branch desktop-only" style="right: 2%; bottom: 5%;" viewBox="0 0 92 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M78 145C65 114 56 91 43 66C31 42 21 22 10 4M45 67C56 51 67 38 82 29M43 66C29 61 18 53 8 43M24 28C31 22 37 15 40 7" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </div>
       <div class="max-w-7xl mx-auto">
 
         <!-- Chapter Header -->
@@ -1029,6 +1446,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- CHAPTER 04 — THE MEMORY ARCHIVE                                       -->
     <!-- ===================================================================== -->
     <section id="chapter-04" data-chapter="04" class="bg-college-cream text-on-deep-charcoal px-gutter-lg md:px-gutter-xl py-section-lg border-b border-outline-subtle">
+      <div class="chapter-ornaments" aria-hidden="true">
+        <img class="existing-balloons" src="/images/gold-balloons-reference.png" alt="" style="right: 3%; bottom: 20px;">
+        <span class="margin-code desktop-only" style="left: 1.5%; top: 22%;">git add classroom_memories</span>
+        <span class="margin-symbol desktop-only" style="right: 2.2%; top: 42%; animation-delay: -6s;">&#123;2026&#125;</span>
+        <span class="margin-label desktop-only" style="right: 1.1%; bottom: 17%;">FOREVER REMEMBERED</span>
+        <span class="chapter-dots desktop-only" style="left: -18px; bottom: 8%;"></span>
+      </div>
       <div class="max-w-7xl mx-auto">
 
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-xl border-b border-outline-subtle reveal-up">
@@ -1126,6 +1550,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- CHAPTER 05 — THE STUDENT VERSION OF SIR                               -->
     <!-- ===================================================================== -->
     <section id="chapter-05" data-chapter="05" class="bg-college-sage text-on-deep-charcoal px-gutter-lg md:px-gutter-xl py-section-lg border-b border-outline-subtle">
+      <div class="chapter-ornaments" aria-hidden="true">
+        <img class="existing-balloons" src="/images/gold-balloons-reference.png" alt="" style="left: 3%; top: 32px;">
+        <span class="margin-symbol desktop-only" style="left: 2.2%; top: 24%;">return 0;</span>
+        <span class="margin-code desktop-only" style="right: 1.8%; top: 55%;">// no replacement found</span>
+        <span class="margin-note desktop-only" style="right: 2%; bottom: 9%; max-width: 150px; text-align: right;">respect++<br>gratitude++</span>
+      </div>
       <div class="max-w-7xl mx-auto">
 
         <div class="pb-gutter-xl border-b border-outline-subtle flex flex-col gap-gutter-sm reveal-up">
@@ -1193,6 +1623,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- CHAPTER 06 — THE FINAL COMMIT                                         -->
     <!-- ===================================================================== -->
     <section id="chapter-06" data-chapter="06" class="bg-college-cream text-on-deep-charcoal px-gutter-lg md:px-gutter-xl py-section-lg">
+      <div class="chapter-ornaments" aria-hidden="true">
+        <img class="existing-balloons" src="/images/gold-balloons-reference.png" alt="" style="right: 3%; bottom: 28px;">
+        <span class="margin-label desktop-only" style="left: 1.2%; top: 15%;">END OF AN ERA</span>
+        <span class="margin-symbol desktop-only" style="right: 2.3%; top: 18%; animation-delay: -3s;">&lt;/farewell&gt;</span>
+        <span class="memory-line desktop-only" style="left: 3%; right: 3%; top: 31%;"></span>
+        <span class="margin-code desktop-only" style="right: 2%; bottom: 11%;">commit legacy: preserved</span>
+        <svg class="thin-branch desktop-only" style="left: 1.5%; bottom: 4%; transform: scaleX(-1);" viewBox="0 0 92 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M78 145C65 114 56 91 43 66C31 42 21 22 10 4M45 67C56 51 67 38 82 29M43 66C29 61 18 53 8 43M24 28C31 22 37 15 40 7" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </div>
       <div class="max-w-5xl mx-auto flex flex-col gap-gutter-xl">
 
         <div class="flex flex-col gap-gutter-md text-center items-center reveal-up">
@@ -1304,6 +1744,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const percent = document.getElementById('compilation-percent');
       const status = document.getElementById('compilation-status');
       const success = document.getElementById('compilation-success');
+      const celebration = document.getElementById('farewell-celebration');
+      const celebrationHeader = document.getElementById('celebration-header');
+      const balloonStage = document.getElementById('balloon-stage');
+      const memoryCounter = document.getElementById('memory-counter');
+      const celebrationFinal = document.getElementById('celebration-final');
+      const continueFarewell = document.getElementById('continue-farewell');
       if (!loader || !challenge || !terminal || !form || !codeInput || !highlight || !lineNumbers || !compileButton || !feedback || !diagnosticsElement) return;
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1444,6 +1890,132 @@ int main() {
         }, reducedMotion ? 20 : 820);
       }
 
+      function createPopParticles(balloon, color) {
+        const rect = balloon.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height * 0.42;
+        const particleColors = [color, '#E9C45D', '#AD6346', '#285D49', '#FFFDF8'];
+
+        for (let index = 0; index < (reducedMotion ? 8 : 16); index++) {
+          const particle = document.createElement('span');
+          const angle = (Math.PI * 2 * index) / (reducedMotion ? 8 : 16);
+          const distance = 38 + Math.random() * 48;
+          particle.className = 'pop-particle';
+          particle.style.left = centerX + 'px';
+          particle.style.top = centerY + 'px';
+          particle.style.setProperty('--particle-x', Math.cos(angle) * distance + 'px');
+          particle.style.setProperty('--particle-y', Math.sin(angle) * distance + 'px');
+          particle.style.setProperty('--particle-color', particleColors[index % particleColors.length]);
+          document.body.appendChild(particle);
+          window.setTimeout(() => particle.remove(), 700);
+        }
+      }
+
+      function revealMemory(balloon, compliment, memoryNumber) {
+        const rect = balloon.getBoundingClientRect();
+        const reveal = document.createElement('div');
+        reveal.className = 'memory-reveal';
+        reveal.dataset.memory = String(memoryNumber).padStart(2, '0');
+        reveal.textContent = compliment;
+
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const left = Math.max(160, Math.min(viewportWidth - 160, rect.left + rect.width / 2));
+        const preferredTop = rect.top + rect.height * 0.45;
+        const top = Math.max(150, Math.min(viewportHeight - 150, preferredTop));
+        reveal.style.left = left + 'px';
+        reveal.style.top = top + 'px';
+        celebration.appendChild(reveal);
+      }
+
+      function createConfetti() {
+        if (reducedMotion) return;
+        const colors = ['#174D3C', '#285D49', '#AD6346', '#E9C45D', '#D99B83', '#FFFDF8'];
+        for (let index = 0; index < 90; index++) {
+          const particle = document.createElement('span');
+          particle.className = 'confetti-particle';
+          particle.style.left = (Math.random() * 100) + '%';
+          particle.style.setProperty('--confetti-color', colors[index % colors.length]);
+          particle.style.setProperty('--confetti-duration', (2.8 + Math.random() * 2.8) + 's');
+          particle.style.setProperty('--confetti-delay', (Math.random() * 0.8) + 's');
+          particle.style.setProperty('--confetti-drift', (-140 + Math.random() * 280) + 'px');
+          celebration.appendChild(particle);
+          window.setTimeout(() => particle.remove(), 6500);
+        }
+      }
+
+      function startFarewellCelebration() {
+        if (!celebration || !balloonStage) return;
+        terminal.hidden = true;
+        celebration.hidden = false;
+
+        const compliments = [
+          'More than a teacher, you have been an inspiration.',
+          'Your patience made difficult concepts easier, and your guidance made us believe in ourselves.',
+          'Your classroom lessons may end here, but the values and knowledge you gave us will stay forever.'
+        ];
+        const colors = ['#285D49', '#AD6346', '#E9C45D', '#DDE9DE', '#FFFDF8', '#D99B83'];
+        const positions = [
+          [3, 20], [12, 54], [22, 82], [31, 30], [42, 68],
+          [52, 18], [61, 82], [72, 45], [82, 70], [91, 24],
+          [6, 76], [17, 38], [27, 62], [38, 86], [47, 48],
+          [57, 31], [67, 60], [78, 88], [88, 42], [96, 76]
+        ];
+        let memoriesUnlocked = 0;
+
+        positions.forEach((position, index) => {
+          const balloon = document.createElement('button');
+          const shape = document.createElement('span');
+          const string = document.createElement('span');
+          const color = colors[index % colors.length];
+          const size = 70 + (index * 7) % 48;
+
+          balloon.type = 'button';
+          balloon.className = 'celebration-balloon';
+          balloon.setAttribute('aria-label', 'Pop farewell balloon');
+          balloon.style.left = position[0] + '%';
+          balloon.style.top = position[1] + '%';
+          balloon.style.setProperty('--balloon-size', size + 'px');
+          balloon.style.setProperty('--balloon-color', color);
+          balloon.style.setProperty('--float-duration', (5 + (index % 5) * 0.8) + 's');
+          balloon.style.setProperty('--float-delay', (-index * 0.37) + 's');
+          balloon.style.transform = `translate(-50%, -50%)`;
+
+          shape.className = 'balloon-shape';
+          string.className = 'balloon-string';
+          balloon.append(shape, string);
+
+          balloon.addEventListener('click', () => {
+            if (balloon.classList.contains('is-popping') || memoriesUnlocked >= 3) return;
+            balloon.classList.add('is-popping');
+            balloon.disabled = true;
+            createPopParticles(balloon, color);
+            memoriesUnlocked += 1;
+            if (memoryCounter) memoryCounter.textContent = `MEMORIES UNLOCKED: ${memoriesUnlocked} / 3`;
+            revealMemory(balloon, compliments[memoriesUnlocked - 1], memoriesUnlocked);
+
+            window.setTimeout(() => balloon.remove(), reducedMotion ? 20 : 390);
+
+            if (memoriesUnlocked === 3) {
+              window.setTimeout(() => {
+                createConfetti();
+                document.querySelectorAll('.memory-reveal').forEach(reveal => reveal.remove());
+                if (celebrationHeader) celebrationHeader.style.opacity = '0';
+                balloonStage.style.opacity = '0';
+                balloonStage.style.pointerEvents = 'none';
+                if (celebrationFinal) celebrationFinal.classList.add('is-visible');
+              }, reducedMotion ? 100 : 700);
+            }
+          });
+
+          balloonStage.appendChild(balloon);
+        });
+
+        if (continueFarewell) {
+          continueFarewell.onclick = finishCompilation;
+        }
+      }
+
       function runCompilation() {
         challenge.hidden = true;
         terminal.hidden = false;
@@ -1467,7 +2039,7 @@ int main() {
           if (percent) percent.textContent = '100%';
           if (status) status.textContent = 'COMPILATION COMPLETE';
           if (success) success.classList.add('is-visible');
-          window.setTimeout(finishCompilation, reducedMotion ? 300 : 1500);
+          window.setTimeout(startFarewellCelebration, reducedMotion ? 300 : 1500);
         }, completionDelay);
       }
 
